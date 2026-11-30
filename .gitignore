@@ -1,0 +1,11 @@
+/target/
+/data/
+/runs/
+/graphify-out/
+/.agents/
+/config.json
+/*.ckpt
+/oblivion_baseline.onue
+/scripts/__pycache__/
+/scripts/run_gm_first_100k.bat
+/scripts/run_gm_full.bat
