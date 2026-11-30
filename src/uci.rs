@@ -109,6 +109,7 @@ pub fn run_uci() {
         .and_then(|p| p.parent().map(|d| d.join("oblivion.onue")))
         .filter(|p| p.exists())
         .and_then(|p| p.to_str().and_then(|s| NnueNetwork::load(s).ok()))
+        .or_else(|| NnueNetwork::from_bytes(include_bytes!("../oblivion.onue")).ok())
         .map(Arc::new);
     let mut engine = Some(SearchEngine::new(
         DynEvaluator::from_optional_net(nnue_net.clone()),
@@ -140,7 +141,7 @@ pub fn run_uci() {
 
         match tokens[0] {
             "uci" => {
-                println!("id name Oblivion 0.1.0");
+                println!("id name Oblivion {}", env!("CARGO_PKG_VERSION"));
                 println!("id author Oblivion Contributors");
                 println!("option name Hash type spin default 64 min 1 max 4096");
                 println!("option name Threads type spin default 1 min 1 max 64");

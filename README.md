@@ -6,9 +6,8 @@ Its estimated playing strength is **around 1800 Elo**. This is an informal estim
 
 ## Try it on Windows
 
-1. Download the [Oblivion 0.1.0 Windows x64 ZIP](https://github.com/knightmare13246-ctrl/Oblivion/releases/download/v0.1.0/Oblivion-0.1.0-windows-x64.zip).
-2. Extract the ZIP and keep `oblivion.onue` beside `oblivion.exe` so the engine can load it at startup.
-3. In a chess GUI that supports UCI engines, add `oblivion.exe` to play against it or analyze positions.
+1. Download [oblivion.exe for Windows x64](https://github.com/knightmare13246-ctrl/Oblivion/releases/latest/download/oblivion.exe). The executable includes the NNUE evaluation network.
+2. In a chess GUI that supports UCI engines, add `oblivion.exe` to play against it or analyze positions.
 
 To check the connection from a terminal, launch `oblivion.exe` and type `uci`. The engine responds with its name, options, and `uciok`. Type `quit` to exit.
 
@@ -23,4 +22,4 @@ To check the connection from a terminal, launch `oblivion.exe` and type `uci`. T
 
 ## Build from source
 
-With a Rust toolchain that supports edition 2024, run `cargo build --release --locked`. Copy `oblivion.onue` to `target/release` alongside the executable. Run `cargo test --locked` to check move generation, search, and evaluation.
+With a Rust toolchain that supports edition 2024, run `cargo build --release --locked`. The build embeds `oblivion.onue` in the executable. Run `cargo test --locked` to check move generation, search, and evaluation.

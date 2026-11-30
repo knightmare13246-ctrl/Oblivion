@@ -23,6 +23,10 @@ impl NnueNetwork {
         f.read_to_end(&mut buf)
             .map_err(|e| format!("Failed to read {path}: {e}"))?;
 
+        Self::from_bytes(&buf)
+    }
+
+    pub(crate) fn from_bytes(buf: &[u8]) -> Result<Self, String> {
         let expected_len = 8
             + 4
             + 2
