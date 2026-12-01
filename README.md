@@ -4,12 +4,22 @@ Oblivion is an aggressive positional chess engine written in Rust. It aims to bu
 
 Its estimated playing strength is **around 1800 Elo**. This is an informal estimate. Results can vary with time control, hardware, and opponents.
 
-## Try it on Windows
+## Download Oblivion
 
-1. Download [oblivion.exe for Windows x64](https://github.com/knightmare13246-ctrl/Oblivion/releases/latest/download/oblivion.exe). The executable includes the NNUE evaluation network.
-2. In a chess GUI that supports UCI engines, add `oblivion.exe` to play against it or analyze positions.
+Pick the executable for your computer from [GitHub Releases](https://github.com/knightmare13246-ctrl/Oblivion/releases/latest). Each download includes the NNUE evaluation network.
 
-To check the connection from a terminal, launch `oblivion.exe` and type `uci`. The engine responds with its name, options, and `uciok`. Type `quit` to exit.
+| Computer | File |
+| --- | --- |
+| Windows x64 (Intel or AMD) | `oblivion.exe` |
+| Windows ARM64 (including Snapdragon) | `oblivion-windows-arm64.exe` |
+| macOS (Apple silicon) | `oblivion-macos-arm64` |
+| macOS (Intel) | `oblivion-macos-x64` |
+| Linux x64 | `oblivion-linux-x64` |
+| Linux ARM64 | `oblivion-linux-arm64` |
+
+Add the executable to a UCI-compatible chess GUI to play against Oblivion or analyze positions. On macOS and Linux, make the file executable first. For example, run `chmod +x oblivion-macos-arm64` or `chmod +x oblivion-linux-x64` in the download folder, using the filename you downloaded. The Linux builds use Ubuntu 22.04 as their compatibility baseline.
+
+To check the connection from a terminal, launch the executable and type `uci`. The engine responds with its name, options, and `uciok`. Type `quit` to exit.
 
 ## Inside the engine
 
